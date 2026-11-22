@@ -1,8 +1,11 @@
+import os
+
 from tplinkrouterc6u import TplinkRouterProvider
 
 # Connect to router
 router = TplinkRouterProvider.get_client(
-    host="http://192.168.1.1", password="MakhmuD1234"
+    host=os.getenv("ROUTER_HOST", "http://192.168.1.1"),
+    password=os.environ["ROUTER_PASSWORD"],
 )
 
 try:
